@@ -56,6 +56,7 @@ CONNECTOR_SOURCES: dict[str, tuple[str, str | None, dict[str, str] | None]] = {
     "amap":        ("amap.svg",            None,           None),
     "baidumap":    ("baidumap.svg",        None,           None),
     "tencentmap":  ("tencentmap.svg",      None,           None),
+    "aimlapi":     ("aimlapi.svg",         None,           None),
 }
 
 

@@ -116,6 +116,28 @@ public static class ProviderPresets
             KeyPlaceholder: "sk-or-v1-...",
             DocsUrl: "https://openrouter.ai/keys"),
         new(
+            Id: "aimlapi",
+            Name: "AI/ML API",
+            NameZh: "AI/ML API 聚合网关",
+            Protocol: ProviderProtocol.OpenAIChat,
+            BaseUrl: "https://api.aimlapi.com/v1",
+            AuthEnvPreference: null,
+            DefaultModels:
+            [
+                new ManagedModelSpec { Id = "anthropic/claude-sonnet-5-5", DisplayName = "Claude Sonnet 5.5", Enabled = true, Tier = ModelSlotTier.Balanced, SupportedEfforts = ["low", "medium", "high", "xhigh"] },
+                new ManagedModelSpec { Id = "openai/gpt-5.6-luna", DisplayName = "GPT-5.6 Luna", Enabled = true, Tier = ModelSlotTier.Flagship, SupportedEfforts = ["low", "medium", "high", "xhigh", "max"] },
+                new ManagedModelSpec { Id = "deepseek/deepseek-v4.1-flash", DisplayName = "DeepSeek V4.1 Flash", Enabled = true, Tier = ModelSlotTier.Fast, SupportedEfforts = ["low", "medium"] },
+            ],
+            Category: ProviderPresetCategory.Gateway,
+            Badge: "AI",
+            AccentHex: "#1c38ff",
+            Description: "OpenAI-compatible gateway to 300+ chat models (Claude, GPT, Gemini, DeepSeek, Qwen) with one key and pay-as-you-go billing.",
+            DescriptionZh: "OpenAI 兼容聚合网关，一个 API Key 调用 300+ 对话模型（Claude / GPT / Gemini / DeepSeek / Qwen），按量计费。",
+            IsFeatured: false,
+            RequiresApiKey: true,
+            KeyPlaceholder: "your-aimlapi-key",
+            DocsUrl: "https://aimlapi.com/app/keys"),
+        new(
             Id: "nextco-work",
             Name: "NextCo.Work",
             NameZh: "NextCo.Work 渠道商",

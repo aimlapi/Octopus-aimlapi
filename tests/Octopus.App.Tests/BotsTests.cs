@@ -35,6 +35,31 @@ public sealed class BotsTests
         Assert.Null(BotCatalog.FindConnectorApp("context7")!.TokenUrl);
     }
 
+    [Fact]
+    public void AimlApiConnector_IsRemoteOAuthMcpOnExactHost_AndReusedAsMcpTemplate()
+    {
+        var app = BotCatalog.FindConnectorApp("aimlapi");
+        Assert.NotNull(app);
+        Assert.Equal("AI/ML API", app!.Name);
+        Assert.Equal("coding", app.CategoryId);
+        Assert.Equal("http", app.Transport);
+        Assert.Equal("oauth", app.AuthMode);
+        Assert.Null(app.TokenUrl);
+        Assert.Null(app.UrlVariable);
+        Assert.Contains("pay-as-you-go", app.DescriptionEn);
+
+        var resolved = BotCatalog.ResolveMcpUrl(app);
+        Assert.Equal("https://mcp.aimlapi.com/mcp", resolved);
+        var uri = new Uri(resolved!);
+        Assert.Equal(Uri.UriSchemeHttps, uri.Scheme);
+        Assert.Equal("mcp.aimlapi.com", uri.Host);
+
+        var template = Assert.Single(Octopus.Core.Mcp.McpTemplateCatalog.AllWithBotConnectors(), t => t.Id == "connector:aimlapi");
+        Assert.Equal("https://mcp.aimlapi.com/mcp", template.Url);
+        Assert.Equal(Octopus.Core.Mcp.McpTransportKinds.Http, template.Transport);
+        Assert.True(ConnectorIconStore.Instance.Contains("aimlapi"));
+    }
+
     [Theory]
     [InlineData("github", "https://api.githubcopilot.com/mcp/", "bearer", false, true)]
     [InlineData("github", "https://api.githubcopilot.com/mcp/", "bearer", true, false)]
@@ -248,12 +273,12 @@ public sealed class BotsTests
         Assert.NotEmpty(catalog.Categories);
         Assert.NotEmpty(catalog.Groups);
 
-        // Filter by coding category (8 global + 3 domestic apps: Gitee, Yunxiao, JihuLab)
+        // Filter by coding category (9 global + 3 domestic apps: Gitee, Yunxiao, JihuLab)
         var coding = catalog.Categories.Single(c => c.Id == "coding");
-        Assert.Equal(11, coding.Count);
+        Assert.Equal(12, coding.Count);
         coding.SelectCommand.Execute(null);
         Assert.Single(catalog.Groups);
-        Assert.Equal(11, catalog.Groups[0].Apps.Count);
+        Assert.Equal(12, catalog.Groups[0].Apps.Count);
 
         // Add GitHub from catalog and add custom URL connector
         catalog.Groups[0].Apps.Single(a => a.AppId == "github").ToggleCommand.Execute(null);

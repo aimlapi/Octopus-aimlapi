@@ -129,7 +129,7 @@ public static class BotCatalog
 
     public static IReadOnlyList<ConnectorAppDefinition> ConnectorApps { get; } =
     [
-        // Coding (11) — official Remote MCP endpoints
+        // Coding (12) — official Remote MCP endpoints
         new("github", "GitHub", "coding", "议题和 PR 中的提及与事件", "Mentions and events in issues and PRs", "#24292e", "GH", "GitBranch",
             McpUrl: "https://api.githubcopilot.com/mcp/", Transport: "http", AuthMode: "bearer", TokenUrl: "https://github.com/settings/personal-access-tokens/new"),
         new("gitee", "Gitee", "coding", "管理码云代码仓库、Issue 与 Pull Request", "Manage Gitee repositories, issues and pull requests", "#c71d23", "GT", "GitBranch",
@@ -153,6 +153,9 @@ public static class BotCatalog
             UrlVariable: new("host", "GitLab 主机", "GitLab Host", "gitlab.com", "gitlab.com")),
         new("context7", "Context7", "coding", "查询最新文档与代码库示例", "Current docs and examples for code libraries", "#22c55e", "C7", "BookOpen",
             McpUrl: "https://mcp.context7.com/mcp", Transport: "http", AuthMode: "none"),
+        new("aimlapi", "AI/ML API", "coding", "一个连接器接入 10,000+ AI 工具与模型；查询免费，生成和工具运行按量计费",
+            "10,000+ AI tools and models in one connector; lookups are free, generation and tool runs are pay-as-you-go",
+            "#1c38ff", "AI", "Sparkles", McpUrl: "https://mcp.aimlapi.com/mcp", Transport: "http", AuthMode: "oauth"),
 
         // Chat (3)
         new("feishu", "Feishu", "chat", "读写飞书云文档、检索群聊消息与通讯录", "Read & edit Feishu docs, search chats and directory", "#3370ff", "FS", "MessageSquare",
