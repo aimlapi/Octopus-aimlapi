@@ -31,6 +31,7 @@ public sealed class AimlApiPresetTests
         Assert.Equal(ProviderProtocol.OpenAIChat, preset.Protocol);
         Assert.Equal(ProviderPresetCategory.Gateway, preset.Category);
         Assert.True(preset.RequiresApiKey);
+        Assert.True(preset.IsFeatured);
         Assert.False(string.IsNullOrWhiteSpace(preset.NameZh));
         Assert.False(string.IsNullOrWhiteSpace(preset.DescriptionZh));
 

@@ -133,7 +133,7 @@ public static class ProviderPresets
             AccentHex: "#1c38ff",
             Description: "OpenAI-compatible gateway to 300+ chat models (Claude, GPT, Gemini, DeepSeek, Qwen) with one key and pay-as-you-go billing.",
             DescriptionZh: "OpenAI 兼容聚合网关，一个 API Key 调用 300+ 对话模型（Claude / GPT / Gemini / DeepSeek / Qwen），按量计费。",
-            IsFeatured: false,
+            IsFeatured: true,
             RequiresApiKey: true,
             KeyPlaceholder: "your-aimlapi-key",
             DocsUrl: "https://aimlapi.com/app/keys"),
